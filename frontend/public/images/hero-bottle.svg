@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 760" width="640" height="760">
+  <defs>
+    <linearGradient id="h-oil" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#B87A14"/>
+      <stop offset="28%" stop-color="#FBE28A"/>
+      <stop offset="60%" stop-color="#E9B843"/>
+      <stop offset="100%" stop-color="#9A620C"/>
+    </linearGradient>
+    <linearGradient id="h-cap" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0D2419"/><stop offset="40%" stop-color="#2D6A4C"/><stop offset="100%" stop-color="#0C2117"/>
+    </linearGradient>
+    <radialGradient id="h-glow" cx="50%" cy="48%" r="48%">
+      <stop offset="0%" stop-color="#E9BC52" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#E9BC52" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="h-drop" cx="30%" cy="25%" r="72%">
+      <stop offset="0%" stop-color="#FFFBE8"/><stop offset="40%" stop-color="#F5CF67"/><stop offset="100%" stop-color="#B87B16"/>
+    </radialGradient>
+    <filter id="h-sh" x="-30%" y="-20%" width="160%" height="150%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="20"/>
+      <feOffset dx="0" dy="22"/>
+      <feComponentTransfer><feFuncA type="linear" slope="0.24"/></feComponentTransfer>
+      <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <!-- Warm glowing halo -->
+  <circle cx="320" cy="390" r="290" fill="url(#h-glow)"/>
+  <!-- Sculpted forest-ivory organic arch -->
+  <path d="M108 665 L108 320 A212 212 0 0 1 532 320 L532 665 Z" fill="#E8DEC9" opacity="0.88"/>
+  <path d="M140 665 L140 324 A180 180 0 0 1 500 324 L500 665 Z" fill="none" stroke="#173D2B" stroke-opacity="0.14" stroke-width="1.5"/>
+
+  <!-- Botanical olive/peanut sprigs -->
+  <g stroke="#173D2B" stroke-width="2" fill="none" opacity="0.6">
+    <path d="M84 480 C110 380 120 300 158 214"/>
+    <path d="M114 388 C74 368 62 336 86 322 C108 310 124 344 114 388Z" fill="#173D2B" fill-opacity="0.12"/>
+    <path d="M132 318 C168 298 182 266 156 254 C134 244 122 278 132 318Z" fill="#173D2B" fill-opacity="0.12"/>
+    <path d="M558 430 C540 340 520 264 490 198"/>
+    <path d="M532 346 C568 328 580 296 558 286 C536 278 524 310 532 346Z" fill="#173D2B" fill-opacity="0.12"/>
+    <path d="M510 278 C478 260 468 232 490 222 C510 214 520 244 510 278Z" fill="#173D2B" fill-opacity="0.12"/>
+  </g>
+
+  <!-- Travertine Stone Plinth -->
+  <ellipse cx="320" cy="656" rx="224" ry="28" fill="#173D2B" opacity="0.16"/>
+  <rect x="118" y="636" width="404" height="58" rx="24" fill="#EFE7D8" stroke="#FFFFFF" stroke-width="2"/>
+  <rect x="118" y="636" width="404" height="14" rx="7" fill="#FAF7F1" opacity="0.8"/>
+
+  <!-- Floating hero oil droplets -->
+  <path d="M512 186 C512 186 536 220 536 238 A24 24 0 1 1 488 238 C488 220 512 186 512 186Z" fill="url(#h-drop)"/>
+  <circle cx="504" cy="230" r="5" fill="#FFFDF4" opacity="0.9"/>
+  <path d="M128 214 C128 214 146 240 146 254 A18 18 0 1 1 110 254 C110 240 128 214 128 214Z" fill="url(#h-drop)" opacity="0.92"/>
+  <circle cx="122" cy="248" r="3.5" fill="#FFFDF4" opacity="0.85"/>
+  <circle cx="486" cy="492" r="10" fill="url(#h-drop)" opacity="0.88"/>
+  <circle cx="152" cy="524" r="7" fill="url(#h-drop)" opacity="0.72"/>
+
+  <!-- Hero Glass Bottle -->
+  <g filter="url(#h-sh)">
+    <rect x="282" y="138" width="76" height="84" rx="8" fill="url(#h-oil)"/>
+    <rect x="274" y="128" width="92" height="18" rx="9" fill="#FFFFFF" opacity="0.4"/>
+    <!-- Wood/Forest Stopper -->
+    <rect x="276" y="72" width="88" height="62" rx="14" fill="url(#h-cap)"/>
+    <rect x="278" y="88" width="84" height="6" fill="#E9BC52" opacity="0.9"/>
+    <rect x="292" y="80" width="12" height="44" rx="6" fill="#FFFFFF" opacity="0.16"/>
+
+    <!-- Bottle silhouette -->
+    <path d="M282 212 C282 240 202 262 202 330 L202 596 C202 624 222 638 256 638 L384 638 C418 638 438 624 438 596 L438 330 C438 262 358 240 358 212 Z" fill="url(#h-oil)"/>
+    <ellipse cx="320" cy="250" rx="56" ry="9" fill="#FFF8D9" opacity="0.5"/>
+    <path d="M226 608 Q320 628 414 608" stroke="#FFF9E6" stroke-width="6" stroke-linecap="round" fill="none" opacity="0.55"/>
+    <path d="M232 320 L232 572" stroke="#FFFFFF" stroke-width="14" stroke-linecap="round" opacity="0.32"/>
+    <path d="M254 298 L254 554" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" opacity="0.45"/>
+    <path d="M412 328 L412 572" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" opacity="0.22"/>
+
+    <!-- Signature Label -->
+    <rect x="218" y="370" width="204" height="184" rx="16" fill="#FAF7F1"/>
+    <rect x="228" y="380" width="184" height="164" rx="10" fill="none" stroke="#173D2B" stroke-opacity="0.2" stroke-width="1.5"/>
+    <path d="M320 398 C320 398 330 412 330 419 A10 10 0 1 1 310 419 C310 412 320 398 320 398Z" fill="#173D2B"/>
+    <circle cx="323" cy="416" r="2.2" fill="#E9BC52"/>
+    <text x="320" y="452" text-anchor="middle" font-family="Georgia, serif" font-size="14" letter-spacing="4" fill="#173D2B" font-weight="600">TSR OIL ROTARY</text>
+    <line x1="258" y1="464" x2="382" y2="464" stroke="#E9BC52" stroke-width="2"/>
+    <text x="320" y="496" text-anchor="middle" font-family="Georgia, serif" font-size="24" fill="#173D2B" font-weight="600">Pure Gold</text>
+    <text x="320" y="518" text-anchor="middle" font-family="sans-serif" font-size="10.5" letter-spacing="2.2" fill="#734F33">WOOD-PRESSED · NO. 01</text>
+    <text x="320" y="534" text-anchor="middle" font-family="sans-serif" font-size="9" letter-spacing="2.6" fill="#173D2B" opacity="0.58">COLD EXTRACTED · 1000 ML</text>
+  </g>
+</svg>

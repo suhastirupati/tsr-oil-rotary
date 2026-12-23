@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600">
+  <defs>
+    <linearGradient id="bg-cas" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F3EFE6"/>
+      <stop offset="100%" stop-color="#E1D9C8"/>
+    </linearGradient>
+    <linearGradient id="oil-cas" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#7A4F1A"/>
+      <stop offset="28%" stop-color="#F3D28B"/>
+      <stop offset="62%" stop-color="#C89242"/>
+      <stop offset="100%" stop-color="#7A4F1A"/>
+    </linearGradient>
+    <linearGradient id="cap-cas" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0C2117"/>
+      <stop offset="35%" stop-color="#8F633B"/>
+      <stop offset="75%" stop-color="#5E3C22"/>
+      <stop offset="100%" stop-color="#0B1C14"/>
+    </linearGradient>
+    <radialGradient id="drop-cas" cx="32%" cy="28%" r="70%">
+      <stop offset="0%" stop-color="#FFF7DC"/>
+      <stop offset="35%" stop-color="#F3D28B"/>
+      <stop offset="100%" stop-color="#7A4F1A"/>
+    </radialGradient>
+    <filter id="sh-cas" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="12"/>
+      <feOffset dx="0" dy="14"/>
+      <feComponentTransfer><feFuncA type="linear" slope="0.22"/></feComponentTransfer>
+      <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <!-- Backdrop -->
+  <rect width="600" height="600" fill="url(#bg-cas)"/>
+  <!-- Soft architectural arch -->
+  <path d="M125 510 L125 265 A175 175 0 0 1 475 265 L475 510 Z" fill="#2E6A4C" opacity="0.62"/>
+  <!-- Diagonal morning sun rays -->
+  <polygon points="0,0 180,0 440,600 180,600" fill="#FFFFFF" opacity="0.16"/>
+  <ellipse cx="485" cy="145" rx="68" ry="68" fill="#E9BC52" opacity="0.14"/>
+
+  <!-- Botanical line art silhouette -->
+  <g stroke="#173D2B" stroke-opacity="0.14" stroke-width="2" fill="none">
+    <path d="M88 380 C105 310 120 250 150 205"/>
+    <path d="M110 315 C78 300 72 276 92 268 C108 262 118 286 110 315Z"/>
+    <path d="M124 265 C154 248 164 226 142 218 C126 212 118 238 124 265Z"/>
+    <path d="M476 235 C495 190 508 158 532 130"/>
+    <path d="M498 182 C528 172 536 150 518 142 C502 136 490 158 498 182Z"/>
+  </g>
+
+  <!-- Travertine plinth -->
+  <ellipse cx="300" cy="500" rx="205" ry="26" fill="#D5C8B3" opacity="0.58"/>
+  <rect x="115" y="492" width="370" height="44" rx="18" fill="#EAE0CE"/>
+  <rect x="115" y="492" width="370" height="10" rx="5" fill="#F8F3EA" opacity="0.8"/>
+
+  <!-- Bottle shadow -->
+  <ellipse cx="300" cy="488" rx="92" ry="18" fill="#173D2B" opacity="0.22"/>
+
+  <!-- Floating golden oil droplets -->
+  <path d="M446 215 C446 215 462 238 462 250 A16 16 0 1 1 430 250 C430 238 446 215 446 215Z" fill="url(#drop-cas)" opacity="0.92"/>
+  <circle cx="441" cy="246" r="3.5" fill="#FFFDF4" opacity="0.85"/>
+  <path d="M158 172 C158 172 169 188 169 196 A11 11 0 1 1 147 196 C147 188 158 172 158 172Z" fill="url(#drop-cas)" opacity="0.78"/>
+  <circle cx="155" cy="193" r="2.2" fill="#FFFDF4" opacity="0.85"/>
+
+  <!-- Bottle Body -->
+  <g filter="url(#sh-cas)">
+    <!-- Glass Neck -->
+    <rect x="272" y="136" width="56" height="58" rx="6" fill="url(#oil-cas)" opacity="0.88"/>
+    <rect x="266" y="128" width="68" height="14" rx="7" fill="#FFFFFF" opacity="0.35"/>
+    <!-- Cap -->
+    <rect x="268" y="84" width="64" height="50" rx="10" fill="url(#cap-cas)"/>
+    <rect x="270" y="96" width="60" height="4" fill="#E9BC52" opacity="0.85"/>
+    <rect x="280" y="90" width="9" height="36" rx="4" fill="#FFFFFF" opacity="0.16"/>
+
+    <!-- Bottle outer glass shape -->
+    <path d="M272 184 C272 204 218 220 218 268 L218 456 C218 476 232 486 254 486 L346 486 C368 486 382 476 382 456 L382 268 C382 220 328 204 328 184 Z" fill="url(#oil-cas)"/>
+    <!-- Subtle inner oil meniscus -->
+    <ellipse cx="300" cy="212" rx="42" ry="7" fill="#FFF5CE" opacity="0.45"/>
+    <!-- Thick glass bottom -->
+    <path d="M218 446 C218 472 232 486 254 486 L346 486 C368 486 382 472 382 446 L382 454 C382 475 368 486 346 486 L254 486 C232 486 218 475 218 454 Z" fill="#173D2B" opacity="0.22"/>
+    <path d="M234 466 Q300 479 366 466" stroke="#FFF9E6" stroke-width="4" stroke-linecap="round" fill="none" opacity="0.5"/>
+    <!-- Crisp vertical glass specular highlights -->
+    <path d="M238 258 L238 438" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round" opacity="0.30"/>
+    <path d="M254 240 L254 420" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" opacity="0.42"/>
+    <path d="M364 268 L364 438" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" opacity="0.20"/>
+
+    <!-- Minimal Editorial Label -->
+    <rect x="226" y="294" width="148" height="132" rx="10" fill="#FAF7F1"/>
+    <rect x="233" y="301" width="134" height="118" rx="6" fill="none" stroke="#173D2B" stroke-opacity="0.18" stroke-width="1.2"/>
+    <!-- Tiny droplet emblem -->
+    <path d="M300 315 C300 315 307 324 307 329 A7 7 0 1 1 293 329 C293 324 300 315 300 315Z" fill="#173D2B"/>
+    <circle cx="302" cy="327" r="1.5" fill="#E9BC52"/>
+    <text x="300" y="352" text-anchor="middle" font-family="Georgia, serif" font-size="11" letter-spacing="3.2" fill="#173D2B" font-weight="600">TSR OIL ROTARY</text>
+    <line x1="258" y1="361" x2="342" y2="361" stroke="#E9BC52" stroke-width="1.5"/>
+    <text x="300" y="384" text-anchor="middle" font-family="Georgia, serif" font-size="19" fill="#173D2B" font-weight="600">Castor</text>
+    <text x="300" y="403" text-anchor="middle" font-family="sans-serif" font-size="9" letter-spacing="1.8" fill="#734F33">HEXANE FREE · RITUAL</text>
+    <text x="300" y="415" text-anchor="middle" font-family="sans-serif" font-size="7.5" letter-spacing="2" fill="#173D2B" opacity="0.55">NO. 06 · WOOD PRESSED</text>
+  </g>
+
+  
+      <g opacity="0.88">
+        <path d="M126 488 C134 446 178 446 196 474 C168 486 146 492 126 488Z" fill="#2A5E42"/>
+        <path d="M128 486 Q160 468 192 474" stroke="#173D2B" stroke-width="1.4" fill="none"/>
+        <ellipse cx="430" cy="488" rx="11" ry="7" transform="rotate(-22 430 488)" fill="#9B704D"/>
+        <ellipse cx="452" cy="482" rx="10" ry="6" transform="rotate(18 452 482)" fill="#734F33"/>
+        <ellipse cx="445" cy="497" rx="8" ry="5" fill="#B68A62"/>
+      </g>
+</svg>

@@ -1,0 +1,28 @@
+# Render free-tier Blueprint for TSR Oil Rotary API
+# Deploy from GitHub -> Blueprint -> connects automatically to Supabase PostgreSQL via DATABASE_URL
+services:
+  - type: web
+    name: tsr-oil-rotary-api
+    runtime: node
+    plan: free
+    rootDir: backend
+    buildCommand: npm install
+    startCommand: npm run db:migrate && npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        sync: false
+      - key: DATABASE_SSL
+        value: "true"
+      - key: ALLOW_EMBEDDED_PG
+        value: "false"
+      - key: JWT_SECRET
+        generateValue: true
+      - key: CLIENT_URL
+        sync: false
+      - key: ADMIN_EMAIL
+        value: admin@tsroilrotary.com
+      - key: ADMIN_PASSWORD
+        sync: false

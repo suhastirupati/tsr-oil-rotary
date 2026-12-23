@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600">
+  <defs>
+    <linearGradient id="bg-pkl" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FAF6E4"/><stop offset="100%" stop-color="#ECE2BE"/>
+    </linearGradient>
+    <linearGradient id="jar-pkl" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#3E180B"/>
+      <stop offset="30%" stop-color="#E6A430"/>
+      <stop offset="70%" stop-color="#A85F16"/>
+      <stop offset="100%" stop-color="#2D1107"/>
+    </linearGradient>
+    <filter id="sh-pkl" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="12"/>
+      <feOffset dx="0" dy="14"/>
+      <feComponentTransfer><feFuncA type="linear" slope="0.22"/></feComponentTransfer>
+      <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="600" height="600" fill="url(#bg-pkl)"/>
+  <path d="M120 512 L120 270 A180 180 0 0 1 480 270 L480 512 Z" fill="#E9BC52" opacity="0.62"/>
+  <polygon points="0,0 190,0 460,600 180,600" fill="#FFFFFF" opacity="0.16"/>
+  <ellipse cx="300" cy="496" rx="195" ry="26" fill="#D5C8B3" opacity="0.58"/>
+  <rect x="120" y="488" width="360" height="44" rx="18" fill="#EAE0CE"/>
+  <ellipse cx="300" cy="484" rx="115" ry="20" fill="#173D2B" opacity="0.22"/>
+
+  <g filter="url(#sh-pkl)">
+    <!-- Lid -->
+    <rect x="210" y="168" width="180" height="46" rx="12" fill="#173D2B"/>
+    <rect x="210" y="200" width="180" height="6" fill="#E9BC52" opacity="0.8"/>
+    <rect x="226" y="176" width="22" height="24" rx="6" fill="#FFFFFF" opacity="0.15"/>
+    <!-- Neck -->
+    <rect x="220" y="212" width="160" height="22" rx="6" fill="#FFFFFF" opacity="0.45"/>
+    <!-- Jar Body -->
+    <rect x="190" y="226" width="220" height="252" rx="46" fill="url(#jar-pkl)"/>
+    <!-- Pickled ingredients texture inside -->
+    <clipPath id="jc-pkl"><rect x="196" y="232" width="208" height="240" rx="42"/></clipPath>
+    <g clip-path="url(#jc-pkl)">
+      <ellipse cx="228" cy="248" rx="10" ry="7" transform="rotate(0 228 248)" fill="#F5DC7A" opacity="0.85"/><ellipse cx="281" cy="289" rx="12.5" ry="9" transform="rotate(37 281 289)" fill="#A85F16" opacity="0.85"/><ellipse cx="334" cy="330" rx="15" ry="11" transform="rotate(74 334 330)" fill="#6E350B" opacity="0.85"/><ellipse cx="243" cy="371" rx="17.5" ry="13" transform="rotate(111 243 371)" fill="#F5DC7A" opacity="0.85"/><ellipse cx="296" cy="412" rx="20" ry="15" transform="rotate(148 296 412)" fill="#6E350B" opacity="0.85"/><ellipse cx="349" cy="453" rx="22.5" ry="7" transform="rotate(5 349 453)" fill="#A85F16" opacity="0.85"/><ellipse cx="258" cy="284" rx="25" ry="9" transform="rotate(42 258 284)" fill="#F5DC7A" opacity="0.85"/><ellipse cx="311" cy="325" rx="10" ry="11" transform="rotate(79 311 325)" fill="#A85F16" opacity="0.85"/><ellipse cx="364" cy="366" rx="12.5" ry="13" transform="rotate(116 364 366)" fill="#6E350B" opacity="0.85"/><ellipse cx="273" cy="407" rx="15" ry="15" transform="rotate(153 273 407)" fill="#F5DC7A" opacity="0.85"/><ellipse cx="326" cy="448" rx="17.5" ry="7" transform="rotate(10 326 448)" fill="#6E350B" opacity="0.85"/><ellipse cx="235" cy="279" rx="20" ry="9" transform="rotate(47 235 279)" fill="#A85F16" opacity="0.85"/><ellipse cx="288" cy="320" rx="22.5" ry="11" transform="rotate(84 288 320)" fill="#F5DC7A" opacity="0.85"/><ellipse cx="341" cy="361" rx="25" ry="13" transform="rotate(121 341 361)" fill="#A85F16" opacity="0.85"/><ellipse cx="250" cy="402" rx="10" ry="15" transform="rotate(158 250 402)" fill="#6E350B" opacity="0.85"/><ellipse cx="303" cy="443" rx="12.5" ry="7" transform="rotate(15 303 443)" fill="#F5DC7A" opacity="0.85"/><ellipse cx="356" cy="274" rx="15" ry="9" transform="rotate(52 356 274)" fill="#6E350B" opacity="0.85"/><ellipse cx="265" cy="315" rx="17.5" ry="11" transform="rotate(89 265 315)" fill="#A85F16" opacity="0.85"/><ellipse cx="318" cy="356" rx="20" ry="13" transform="rotate(126 318 356)" fill="#F5DC7A" opacity="0.85"/><ellipse cx="371" cy="397" rx="22.5" ry="15" transform="rotate(163 371 397)" fill="#A85F16" opacity="0.85"/><ellipse cx="280" cy="438" rx="25" ry="7" transform="rotate(20 280 438)" fill="#6E350B" opacity="0.85"/><ellipse cx="333" cy="269" rx="10" ry="9" transform="rotate(57 333 269)" fill="#F5DC7A" opacity="0.85"/><ellipse cx="242" cy="310" rx="12.5" ry="11" transform="rotate(94 242 310)" fill="#6E350B" opacity="0.85"/><ellipse cx="295" cy="351" rx="15" ry="13" transform="rotate(131 295 351)" fill="#A85F16" opacity="0.85"/>
+      <rect x="190" y="226" width="220" height="24" fill="#E9BC52" opacity="0.52"/>
+    </g>
+    <!-- Glass shine -->
+    <path d="M214 260 L214 438" stroke="#FFFFFF" stroke-width="11" stroke-linecap="round" opacity="0.28"/>
+    <path d="M386 270 L386 438" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" opacity="0.18"/>
+    <!-- Label -->
+    <rect x="214" y="302" width="172" height="120" rx="12" fill="#FAF7F1"/>
+    <rect x="222" y="310" width="156" height="104" rx="8" fill="none" stroke="#173D2B" stroke-opacity="0.18" stroke-width="1.2"/>
+    <text x="300" y="335" text-anchor="middle" font-family="Georgia, serif" font-size="10.5" letter-spacing="3" fill="#173D2B" font-weight="600">TSR · SMALL BATCH</text>
+    <line x1="252" y1="344" x2="348" y2="344" stroke="#E9BC52" stroke-width="1.5"/>
+    <text x="300" y="372" text-anchor="middle" font-family="Georgia, serif" font-size="22" fill="#173D2B" font-weight="600">Lemon</text>
+    <text x="300" y="394" text-anchor="middle" font-family="sans-serif" font-size="9" letter-spacing="1.6" fill="#734F33">SUN-CURED · 30 DAYS</text>
+  </g>
+  <!-- Brass spoon accent -->
+  <g transform="translate(452 464) rotate(22)">
+    <rect x="-4" y="-62" width="8" height="72" rx="4" fill="#C9962B"/>
+    <ellipse cx="0" cy="18" rx="17" ry="23" fill="#E9BC52" stroke="#9B704D" stroke-width="1.4"/>
+    <ellipse cx="0" cy="18" rx="11" ry="15" fill="#A85F16" opacity="0.78"/>
+  </g>
+</svg>

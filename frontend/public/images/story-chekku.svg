@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <defs>
+    <linearGradient id="st-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#173D2B"/><stop offset="60%" stop-color="#1D4B34"/><stop offset="100%" stop-color="#0E281B"/>
+    </linearGradient>
+    <linearGradient id="wood" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#5E3C22"/><stop offset="35%" stop-color="#9B704D"/><stop offset="70%" stop-color="#7B5334"/><stop offset="100%" stop-color="#4B2E18"/>
+    </linearGradient>
+    <linearGradient id="stream" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F7DF8D"/><stop offset="100%" stop-color="#D39822"/>
+    </linearGradient>
+    <linearGradient id="brass" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#8C6320"/><stop offset="40%" stop-color="#F4D372"/><stop offset="100%" stop-color="#7A5218"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#st-bg)"/>
+  <!-- Warm sun shaft -->
+  <polygon points="480,0 760,0 520,600 180,600" fill="#E9BC52" opacity="0.09"/>
+  <circle cx="620" cy="140" r="160" fill="#E9BC52" opacity="0.08"/>
+  <!-- Wooden rotary base / platform -->
+  <ellipse cx="360" cy="495" rx="260" ry="38" fill="#0B1F15" opacity="0.6"/>
+  <path d="M180 480 L215 300 L505 300 L540 480 Z" fill="url(#wood)"/>
+  <ellipse cx="360" cy="300" rx="146" ry="34" fill="#B68A62"/>
+  <ellipse cx="360" cy="300" rx="108" ry="22" fill="#4A2E1A"/>
+  <!-- Pestle / Vagai wooden shaft -->
+  <g transform="rotate(-12 360 280)">
+    <rect x="330" y="34" width="60" height="280" rx="26" fill="url(#wood)"/>
+    <rect x="342" y="44" width="12" height="250" rx="6" fill="#C9A27E" opacity="0.32"/>
+  </g>
+  <!-- Horizontal wooden lever arm -->
+  <rect x="330" y="218" width="330" height="26" rx="13" fill="url(#wood)"/>
+  <!-- Carved brass bands -->
+  <rect x="195" y="378" width="330" height="12" rx="6" fill="url(#brass)" opacity="0.85"/>
+  <!-- Oil Spout -->
+  <path d="M492 396 L582 418 L576 434 L486 416 Z" fill="#6E4A2F"/>
+  <!-- Pure Golden Oil Trickle -->
+  <path d="M578 424 Q584 468 580 510" stroke="url(#stream)" stroke-width="8" stroke-linecap="round" fill="none"/>
+  <circle cx="580" cy="462" r="5" fill="#FFF7D9" opacity="0.8"/>
+  <!-- Brass Collection Vessel -->
+  <path d="M524 504 C524 470 636 470 636 504 L624 550 C618 566 542 566 536 550 Z" fill="url(#brass)"/>
+  <ellipse cx="580" cy="494" rx="54" ry="12" fill="#E9BC52"/>
+  <ellipse cx="580" cy="494" rx="44" ry="8" fill="#C88B1C"/>
+  <!-- Floating pure golden sparkles -->
+  <circle cx="628" cy="396" r="5" fill="#E9BC52" opacity="0.7"/>
+  <circle cx="145" cy="210" r="8" fill="#E9BC52" opacity="0.35"/>
+  <circle cx="180" cy="175" r="4" fill="#F5F0E6" opacity="0.5"/>
+  <!-- Subtle caption chip inside artwork -->
+  <text x="64" y="86" font-family="Georgia, serif" font-size="16" letter-spacing="4" fill="#E9BC52">EST. HERITAGE CRAFT</text>
+  <text x="64" y="122" font-family="Georgia, serif" font-size="34" fill="#F5F0E6">Vagai Wood Chekku</text>
+  <text x="64" y="150" font-family="sans-serif" font-size="14" fill="#F5F0E6" opacity="0.72">Pressed slowly under 45°C · 12 RPM</text>
+</svg>

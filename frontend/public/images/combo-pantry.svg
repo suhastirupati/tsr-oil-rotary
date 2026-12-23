@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600">
+  <defs>
+    <linearGradient id="cb" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F7F2E7"/><stop offset="100%" stop-color="#E5DAC6"/>
+    </linearGradient>
+    <linearGradient id="g1" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#C88B1C"/><stop offset="40%" stop-color="#F8DA78"/><stop offset="100%" stop-color="#A86E10"/></linearGradient>
+    <linearGradient id="g2" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#6A3D17"/><stop offset="40%" stop-color="#D99B50"/><stop offset="100%" stop-color="#583010"/></linearGradient>
+    <linearGradient id="g3" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#DFE6DF"/><stop offset="40%" stop-color="#FFFFFF"/><stop offset="100%" stop-color="#C9D4C9"/></linearGradient>
+  </defs>
+  <rect width="600" height="600" fill="url(#cb)"/>
+  <circle cx="300" cy="270" r="210" fill="#E9BC52" opacity="0.14"/>
+  <!-- Gift Box Base -->
+  <rect x="112" y="346" width="376" height="162" rx="18" fill="#173D2B"/>
+  <rect x="112" y="346" width="376" height="18" rx="8" fill="#22563D"/>
+  <!-- Left bottle -->
+  <rect x="174" y="160" width="34" height="32" rx="6" fill="#9B704D"/>
+  <path d="M176 190 C176 204 148 216 148 242 L148 352 L234 352 L234 242 C234 216 206 204 206 190Z" fill="url(#g2)"/>
+  <rect x="155" y="268" width="72" height="68" rx="6" fill="#FAF7F1"/>
+  <text x="191" y="302" text-anchor="middle" font-family="Georgia,serif" font-size="11" fill="#173D2B" font-weight="600">SESAME</text>
+  <text x="191" y="319" text-anchor="middle" font-family="sans-serif" font-size="7.5" fill="#734F33">500 ML</text>
+  <!-- Right bottle -->
+  <rect x="392" y="160" width="34" height="32" rx="6" fill="#173D2B"/>
+  <path d="M394 190 C394 204 366 216 366 242 L366 352 L452 352 L452 242 C452 216 424 204 424 190Z" fill="url(#g3)" stroke="#BAC7BA" stroke-width="2"/>
+  <rect x="373" y="268" width="72" height="68" rx="6" fill="#FAF7F1"/>
+  <text x="409" y="302" text-anchor="middle" font-family="Georgia,serif" font-size="10.5" fill="#173D2B" font-weight="600">COCONUT</text>
+  <text x="409" y="319" text-anchor="middle" font-family="sans-serif" font-size="7.5" fill="#734F33">500 ML</text>
+  <!-- Center Hero Bottle -->
+  <rect x="279" y="114" width="42" height="40" rx="8" fill="#173D2B"/>
+  <rect x="279" y="126" width="42" height="4" fill="#E9BC52"/>
+  <path d="M282 152 C282 170 246 184 246 218 L246 352 L354 352 L354 218 C354 184 318 170 318 152Z" fill="url(#g1)"/>
+  <rect x="255" y="246" width="90" height="84" rx="8" fill="#FAF7F1"/>
+  <text x="300" y="275" text-anchor="middle" font-family="Georgia,serif" font-size="8" letter-spacing="2" fill="#173D2B">TSR</text>
+  <text x="300" y="298" text-anchor="middle" font-family="Georgia,serif" font-size="12" fill="#173D2B" font-weight="600">GROUNDNUT</text>
+  <text x="300" y="315" text-anchor="middle" font-family="sans-serif" font-size="8" fill="#734F33">500 ML</text>
+  <!-- Box Emblem -->
+  <rect x="198" y="392" width="204" height="74" rx="12" fill="none" stroke="#E9BC52" stroke-opacity="0.7" stroke-width="1.5"/>
+  <text x="300" y="424" text-anchor="middle" font-family="Georgia,serif" font-size="22" letter-spacing="3" fill="#F5F0E6" font-weight="500">PANTRY TRIO</text>
+  <text x="300" y="447" text-anchor="middle" font-family="sans-serif" font-size="10" letter-spacing="2.6" fill="#E9BC52">TSR OIL ROTARY · GIFT BOX</text>
+</svg>
