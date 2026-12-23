@@ -9,10 +9,11 @@ import { useWishlist } from '../context/WishlistContext';
 const NAV_LINKS = [
   { label: 'Home', to: '/' },
   { label: 'Shop', to: '/shop' },
+  { label: 'Live Rates', to: '/live-rates', live: true },
   { label: 'Our Story', to: '/our-story' },
   { label: 'Our Products', to: '/our-products' },
   { label: 'Contact', to: '/contact' },
-  { label: 'My Account', to: '/account' },
+  { label: 'Account', to: '/account' },
 ];
 
 export function BrandLogo({ dark = false }) {
@@ -101,7 +102,7 @@ export function Navbar({ onOpenSearch }) {
                 to={link.to}
                 end={link.to === '/'}
                 className={({ isActive }) =>
-                  `relative px-4 py-1.5 text-[13px] font-medium transition-colors rounded-full ${
+                  `relative px-3.5 py-1.5 text-[13px] font-medium transition-colors rounded-full whitespace-nowrap ${
                     isActive ? 'text-ivory' : 'text-charcoal hover:text-forest'
                   }`
                 }
@@ -115,7 +116,12 @@ export function Navbar({ onOpenSearch }) {
                         className="absolute inset-0 rounded-full bg-forest -z-10 shadow-sm"
                       />
                     )}
-                    {link.label}
+                    <span className="inline-flex items-center gap-1.5">
+                      {link.live && (
+                        <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                      )}
+                      {link.label}
+                    </span>
                   </>
                 )}
               </NavLink>

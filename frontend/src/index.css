@@ -99,6 +99,10 @@
   @apply inline-flex items-center justify-center gap-2 rounded-full border border-forest/25 bg-transparent px-6 py-3 text-sm font-semibold text-forest transition-all duration-300 hover:border-forest hover:bg-forest/5 active:scale-[0.98];
 }
 
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
 .input-organic {
   @apply w-full rounded-2xl border border-forest/15 bg-white/80 px-4 py-3 text-sm text-charcoal placeholder:text-charcoal-muted/70 transition focus:border-forest focus:bg-white focus:outline-none focus:ring-2 focus:ring-forest/15;
 }

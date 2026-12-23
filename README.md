@@ -12,10 +12,10 @@ tsr-oil-rotary/
 ├── frontend/                   # REACT + VITE + TAILWIND UI  → Deploy to Vercel
 │   ├── public/images/          # 14 bespoke SVG product & brand illustrations
 │   ├── src/
-│   │   ├── components/         # Navbar, Footer, CartDrawer, SearchModal, QuickView, FloatingConcierge, ProductCard
+│   │   ├── components/         # Navbar, Footer, CartDrawer, SearchModal, QuickView, FloatingConcierge, LivePressBoard, ProductCard
 │   │   ├── context/            # Auth, Cart, Wishlist, Toast global state
 │   │   ├── lib/                # Axios API client & INR formatting helpers
-│   │   └── pages/              # Home, Shop, ProductDetail, OurStory, OurProducts, Contact, Account, Checkout, OrderSuccess, AdminDashboard
+│   │   └── pages/              # Home, Shop, LiveRates, ProductDetail, OurStory, OurProducts, Contact, Account, Checkout, OrderSuccess, AdminDashboard
 │   ├── vercel.json             # Vercel SPA routing & security headers
 │   └── README.md               # Frontend-specific guide
 │

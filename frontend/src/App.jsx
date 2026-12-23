@@ -6,6 +6,7 @@ import { AdminDashboardPage } from './pages/AdminDashboardPage';
 import { CheckoutPage } from './pages/CheckoutPage';
 import { ContactPage } from './pages/ContactPage';
 import { HomePage } from './pages/HomePage';
+import { LiveRatesPage } from './pages/LiveRatesPage';
 import { OrderSuccessPage } from './pages/OrderSuccessPage';
 import { OurProductsPage } from './pages/OurProductsPage';
 import { OurStoryPage } from './pages/OurStoryPage';
@@ -18,6 +19,7 @@ export default function App() {
       <Route element={<Layout />}>
         <Route path="/" element={<HomePage />} />
         <Route path="/shop" element={<ShopPage />} />
+        <Route path="/live-rates" element={<LiveRatesPage />} />
         <Route path="/product/:slug" element={<ProductDetailPage />} />
         <Route path="/our-story" element={<OurStoryPage />} />
         <Route path="/our-products" element={<OurProductsPage />} />

@@ -1,6 +1,6 @@
 import { Search, SlidersHorizontal, X } from 'lucide-react';
 import { useEffect, useState } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { ProductCard } from '../components/ProductCard';
 import { QuickViewModal } from '../components/QuickViewModal';
 import { api } from '../lib/api';
@@ -96,8 +96,15 @@ export function ShopPage() {
           </p>
         </div>
 
-        {/* Search Input */}
-        <form onSubmit={submitSearch} className="relative w-full lg:w-80">
+        <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full lg:w-auto">
+          <Link
+            to="/live-rates"
+            className="inline-flex items-center justify-center gap-2 rounded-full bg-forest text-ivory px-4 py-3 text-xs font-bold hover:bg-butter hover:text-forest transition shrink-0 shadow-sm"
+          >
+            <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
+            Live Rates Board
+          </Link>
+          <form onSubmit={submitSearch} className="relative w-full sm:w-72">
           <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-forest/60" />
           <input
             value={searchDraft}
@@ -118,6 +125,7 @@ export function ShopPage() {
             </button>
           )}
         </form>
+        </div>
       </div>
 
       {/* Category Pills + Sort Bar */}

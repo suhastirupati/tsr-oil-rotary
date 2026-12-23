@@ -14,9 +14,11 @@ import {
 } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { LivePressBoard } from '../components/LivePressBoard';
 import { ProductCard } from '../components/ProductCard';
 import { QuickViewModal } from '../components/QuickViewModal';
 import { api, resolveAssetUrl } from '../lib/api';
+import { formatINR } from '../lib/format';
 
 const MARQUEE_ITEMS = [
   '100% Wood-Pressed',
@@ -55,6 +57,7 @@ export function HomePage() {
   const [bestsellers, setBestsellers] = useState([]);
   const [pickles, setPickles] = useState([]);
   const [reviews, setReviews] = useState([]);
+  const [liveRates, setLiveRates] = useState([]);
   const [quickViewProduct, setQuickViewProduct] = useState(null);
   const [loading, setLoading] = useState(true);
 
@@ -71,17 +74,19 @@ export function HomePage() {
     let active = true;
     (async () => {
       try {
-        const [catRes, bestRes, pickleRes, revRes] = await Promise.all([
+        const [catRes, bestRes, pickleRes, revRes, ratesRes] = await Promise.all([
           api.get('/categories'),
           api.get('/products', { params: { bestseller: 'true', limit: 4 } }),
           api.get('/products', { params: { category: 'artisan-pickles', limit: 3 } }),
           api.get('/reviews/featured'),
+          api.get('/products/live-rates'),
         ]);
         if (!active) return;
         setCategories(catRes.data.categories || []);
         setBestsellers(bestRes.data.products || []);
         setPickles(pickleRes.data.products || []);
         setReviews(revRes.data.reviews || []);
+        setLiveRates((ratesRes.data.items || []).filter((i) => i.isDefault));
       } catch {
         // Keep graceful empty states
       } finally {
@@ -231,18 +236,43 @@ export function HomePage() {
                 </motion.div>
               </motion.div>
 
-              {/* Floating butter badge bottom-right */}
+              {/* Floating LIVE OIL RATES mini-card bottom-right */}
               <motion.div
-                animate={{ y: [0, 9, 0] }}
+                animate={{ y: [0, 8, 0] }}
                 transition={{ duration: 6.2, repeat: Infinity, ease: 'easeInOut', delay: 0.8 }}
-                className="absolute bottom-14 -right-2 sm:-right-8 glass-dark text-ivory rounded-3xl px-4 py-3.5 shadow-float max-w-[180px]"
+                className="absolute bottom-6 -right-2 sm:-right-8 glass-dark text-ivory rounded-3xl p-4 shadow-float w-[228px] sm:w-[252px]"
               >
-                <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-butter mb-0.5">
-                  Vagai Chekku
-                </p>
-                <p className="text-xs leading-snug text-ivory/90">
-                  Pressed slowly to lock in Vitamin E & golden aroma.
-                </p>
+                <div className="flex items-center justify-between mb-2.5">
+                  <p className="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.2em] text-butter">
+                    <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                    Live Mill Rates
+                  </p>
+                  <Link to="/live-rates" className="text-[10px] text-ivory/75 hover:text-butter transition">
+                    All →
+                  </Link>
+                </div>
+                <div className="space-y-2">
+                  {(liveRates.slice(0, 3).length ? liveRates.slice(0, 3) : []).map((r) => (
+                    <Link
+                      key={r.variantId}
+                      to={`/product/${r.slug}`}
+                      className="flex items-center justify-between gap-2 text-[11px] rounded-xl bg-white/5 hover:bg-white/15 px-2.5 py-1.5 transition"
+                    >
+                      <span className="truncate text-ivory/90 font-medium">
+                        {r.productName.replace('Wood-Pressed ', '').replace('Virgin ', '')}
+                      </span>
+                      <span className="shrink-0 flex items-center gap-1.5">
+                        <strong className="text-butter">{formatINR(r.price)}</strong>
+                        <span className="text-[9px] text-emerald-300">{r.stockQty} left</span>
+                      </span>
+                    </Link>
+                  ))}
+                  {!liveRates.length && (
+                    <p className="text-[11px] leading-snug text-ivory/85">
+                      Pressed slowly below 45°C to lock in Vitamin E &amp; golden aroma.
+                    </p>
+                  )}
+                </div>
               </motion.div>
 
               {/* Floating miniature golden droplet */}
@@ -259,20 +289,49 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* MARQUEE TICKER */}
-      <div className="bg-forest text-butter py-3.5 overflow-hidden border-y border-butter/20">
-        <div className="flex w-max animate-marquee items-center gap-10 whitespace-nowrap">
-          {[...MARQUEE_ITEMS, ...MARQUEE_ITEMS].map((item, idx) => (
-            <span key={idx} className="inline-flex items-center gap-3 text-xs sm:text-sm font-semibold uppercase tracking-[0.22em]">
-              <span className="h-1.5 w-1.5 rounded-full bg-butter" />
-              {item}
-            </span>
-          ))}
+      {/* LIVE RATES & STOCK MARQUEE TICKER */}
+      <div className="bg-forest text-butter py-3.5 overflow-hidden border-y border-butter/25 shadow-sm">
+        <div className="flex w-max animate-marquee items-center gap-8 whitespace-nowrap">
+          {(liveRates.length
+            ? [...liveRates, ...liveRates]
+            : [...MARQUEE_ITEMS, ...MARQUEE_ITEMS]
+          ).map((item, idx) =>
+            typeof item === 'string' ? (
+              <span key={idx} className="inline-flex items-center gap-3 text-xs sm:text-sm font-semibold uppercase tracking-[0.22em]">
+                <span className="h-1.5 w-1.5 rounded-full bg-butter" />
+                {item}
+              </span>
+            ) : (
+              <Link
+                key={`${item.variantId}-${idx}`}
+                to="/live-rates"
+                className="inline-flex items-center gap-2.5 text-xs sm:text-[13px] font-semibold tracking-[0.12em] hover:text-white transition"
+              >
+                <span className={`h-2 w-2 rounded-full ${item.stockQty <= 15 ? 'bg-butter animate-pulse' : 'bg-emerald-400'}`} />
+                <span className="text-ivory/90 uppercase">{item.productName.replace('Wood-Pressed ', '')} {item.label}</span>
+                <span className="text-butter font-bold">{formatINR(item.price)}</span>
+                <span className="rounded-full bg-white/10 px-2 py-0.5 text-[10px] text-emerald-300">
+                  {item.stockQty} left
+                </span>
+              </Link>
+            )
+          )}
         </div>
       </div>
 
+      {/* LIVE PRESS & STOCK BOARD (INTERACTIVE PREVIEW) */}
+      <section className="mx-auto max-w-7xl px-5 sm:px-8 pt-16 sm:pt-24 pb-4">
+        <LivePressBoard
+          compact
+          maxItems={8}
+          onDataLoaded={(res) => {
+            if (res?.items) setLiveRates(res.items.filter((i) => i.isDefault));
+          }}
+        />
+      </section>
+
       {/* SECTION 2: SHOP BY CATEGORY */}
-      <section className="mx-auto max-w-7xl px-5 sm:px-8 py-20 sm:py-28">
+      <section className="mx-auto max-w-7xl px-5 sm:px-8 py-16 sm:py-24">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
           <div>
             <p className="text-xs font-bold uppercase tracking-[0.25em] text-earth mb-2">
@@ -367,7 +426,7 @@ export function HomePage() {
       </section>
 
       {/* SECTION 4: THE WOOD-PRESSED STORY (EDITORIAL SPLIT) */}
-      <section className="mx-auto max-w-7xl px-5 sm:px-8 py-20 sm:py-28">
+      <section className="mx-auto max-w-7xl px-5 sm:px-8 py-16 sm:py-24">
         <div className="grid lg:grid-cols-12 gap-12 items-center">
           <motion.div
             initial={{ opacity: 0, x: -24 }}
@@ -408,6 +467,45 @@ export function HomePage() {
             <p className="text-base text-charcoal-soft leading-relaxed mb-7">
               Commercial refined oils hit 200°C+, stripping away aroma, polyphenols, and soul before adding chemical solvents back to stabilize shelf life. At TSR Oil Rotary, seasoned Vagai wood crushes sun-dried seeds gently at room temperature — just like our grandmothers knew it should.
             </p>
+
+            {/* Cold-Press vs Refined Temperature Visual Gauge */}
+            <div className="rounded-3xl bg-white/90 border border-forest/10 p-5 mb-7 shadow-sm space-y-3">
+              <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-earth">
+                Extraction Temperature Comparison
+              </p>
+              <div className="space-y-2.5 text-xs">
+                <div>
+                  <div className="flex justify-between font-semibold text-forest mb-1">
+                    <span>TSR Vagai Wood Rotary (Cold)</span>
+                    <span className="text-emerald-700 font-bold">~42°C · Nutrients Alive</span>
+                  </div>
+                  <div className="h-2.5 rounded-full bg-ivory overflow-hidden">
+                    <motion.div
+                      initial={{ width: 0 }}
+                      whileInView={{ width: '24%' }}
+                      viewport={{ once: true }}
+                      transition={{ duration: 0.7 }}
+                      className="h-full rounded-full bg-emerald-600"
+                    />
+                  </div>
+                </div>
+                <div>
+                  <div className="flex justify-between font-medium text-charcoal-muted mb-1">
+                    <span>Commercial Refined Oil</span>
+                    <span className="text-rose-600 font-semibold">240°C+ · Hexane &amp; Heat</span>
+                  </div>
+                  <div className="h-2.5 rounded-full bg-ivory overflow-hidden">
+                    <motion.div
+                      initial={{ width: 0 }}
+                      whileInView={{ width: '92%' }}
+                      viewport={{ once: true }}
+                      transition={{ duration: 0.9, delay: 0.15 }}
+                      className="h-full rounded-full bg-gradient-to-r from-butter-deep to-rose-500"
+                    />
+                  </div>
+                </div>
+              </div>
+            </div>
 
             <div className="grid sm:grid-cols-2 gap-4 mb-9">
               {PURITY_PILLARS.map((pillar) => {

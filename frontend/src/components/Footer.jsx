@@ -86,6 +86,7 @@ export function Footer() {
             </h3>
             <ul className="space-y-3 text-sm text-ivory/80">
               <li><Link to="/shop" className="hover:text-butter transition">All Products</Link></li>
+              <li><Link to="/live-rates" className="hover:text-butter transition">Live Rates &amp; Stock</Link></li>
               <li><Link to="/shop?category=wood-pressed-oils" className="hover:text-butter transition">Wood-Pressed Oils</Link></li>
               <li><Link to="/shop?category=traditional-oils" className="hover:text-butter transition">Traditional Wellness Oils</Link></li>
               <li><Link to="/shop?category=artisan-pickles" className="hover:text-butter transition">Artisan Pickles</Link></li>

@@ -185,6 +185,121 @@ router.get(
 );
 
 router.get(
+  '/live-rates',
+  asyncHandler(async (_req, res) => {
+    res.set('Cache-Control', 'no-store');
+    const { rows } = await query(`
+      SELECT
+        pv.id AS variant_id,
+        pv.label AS variant_label,
+        pv.sku,
+        pv.price,
+        pv.compare_at_price,
+        pv.stock_qty,
+        pv.weight_grams,
+        pv.is_default,
+        p.id AS product_id,
+        p.name AS product_name,
+        p.slug,
+        p.subtitle,
+        p.origin,
+        p.extraction_method,
+        p.badge,
+        p.image_url,
+        p.is_bestseller,
+        p.rating_avg,
+        p.rating_count,
+        p.updated_at,
+        c.name AS category_name,
+        c.slug AS category_slug
+      FROM product_variants pv
+      JOIN products p ON p.id = pv.product_id
+      LEFT JOIN categories c ON c.id = p.category_id
+      WHERE pv.is_active = TRUE AND p.is_active = TRUE
+      ORDER BY COALESCE(c.display_order, 99) ASC, p.is_bestseller DESC, p.name ASC, pv.price ASC
+    `);
+
+    const items = rows.map((r) => {
+      const price = Number(r.price);
+      const compareAtPrice = r.compare_at_price !== null ? Number(r.compare_at_price) : null;
+      const stockQty = Number(r.stock_qty);
+      const discountPct =
+        compareAtPrice && compareAtPrice > price
+          ? Math.round(((compareAtPrice - price) / compareAtPrice) * 100)
+          : 0;
+
+      // Determine approximate stock status & progress bar ratio (capped visually at 80 units for healthy bar)
+      const stockStatus = stockQty <= 0 ? 'sold_out' : stockQty <= 15 ? 'low_stock' : 'in_stock';
+      const stockPct = stockQty <= 0 ? 0 : Math.min(100, Math.max(8, Math.round((stockQty / 80) * 100)));
+
+      // Extract rough unit size for ₹/100ml or ₹/100g comparison
+      let pricePer100 = null;
+      let unitLabel = '100g';
+      const labelLower = String(r.variant_label || '').toLowerCase();
+      const numMatch = labelLower.match(/([\d.]+)\s*(ml|l|g|kg)/);
+      if (numMatch && !labelLower.includes('×') && !labelLower.includes('x')) {
+        let amount = parseFloat(numMatch[1]);
+        const unit = numMatch[2];
+        if (unit === 'l') {
+          amount *= 1000;
+          unitLabel = '100ml';
+        } else if (unit === 'ml') {
+          unitLabel = '100ml';
+        } else if (unit === 'kg') {
+          amount *= 1000;
+          unitLabel = '100g';
+        }
+        if (amount > 0) {
+          pricePer100 = Number(((price / amount) * 100).toFixed(0));
+        }
+      }
+
+      return {
+        variantId: r.variant_id,
+        productId: r.product_id,
+        productName: r.product_name,
+        slug: r.slug,
+        subtitle: r.subtitle || '',
+        origin: r.origin || '',
+        extractionMethod: r.extraction_method || '',
+        badge: r.badge || '',
+        imageUrl: r.image_url,
+        category: r.category_slug ? { name: r.category_name, slug: r.category_slug } : null,
+        label: r.variant_label,
+        sku: r.sku,
+        price,
+        compareAtPrice,
+        discountPct,
+        pricePer100,
+        unitLabel,
+        stockQty,
+        stockStatus,
+        stockPct,
+        isDefault: r.is_default,
+        isBestseller: r.is_bestseller,
+        ratingAvg: Number(r.rating_avg || 0),
+        ratingCount: Number(r.rating_count || 0),
+        updatedAt: r.updated_at,
+      };
+    });
+
+    const summary = {
+      totalSkus: items.length,
+      totalUnitsLeft: items.reduce((sum, i) => sum + i.stockQty, 0),
+      lowStockCount: items.filter((i) => i.stockStatus === 'low_stock').length,
+      soldOutCount: items.filter((i) => i.stockStatus === 'sold_out').length,
+      lowestPrice: items.length ? Math.min(...items.map((i) => i.price)) : 0,
+    };
+
+    res.json({
+      updatedAt: new Date().toISOString(),
+      summary,
+      items,
+    });
+  })
+);
+
+router.get(
   '/:slug',
   asyncHandler(async (req, res) => {
     const { slug } = req.params;
