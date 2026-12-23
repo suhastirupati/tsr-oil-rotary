@@ -36,14 +36,16 @@ export function createApp() {
         if (env.clientUrls.includes(origin) || env.clientUrls.includes('*')) {
           return callback(null, true);
         }
-        // Allow localhost dev ports and Vercel preview URLs
-        if (!env.isProd && /^http:\/\/localhost:\d+$/.test(origin)) {
+        // Allow localhost, 127.0.0.1, IPv6 loopback dev ports and Vercel preview URLs
+        if (!env.isProd && /^http:\/\/(localhost|127\.0\.0\.1|\[::1\]):\d+$/.test(origin)) {
           return callback(null, true);
         }
         if (/^https:\/\/.*\.vercel\.app$/.test(origin)) {
           return callback(null, true);
         }
-        return callback(new Error(`Origin ${origin} not allowed by CORS`));
+        const corsErr = new Error(`Origin ${origin} not allowed by CORS`);
+        corsErr.statusCode = 403;
+        return callback(corsErr);
       },
       credentials: true,
     })
@@ -54,7 +56,7 @@ export function createApp() {
 
   const generalLimiter = rateLimit({
     windowMs: 15 * 60 * 1000,
-    max: 500,
+    max: env.isProd ? 1000 : 5000,
     standardHeaders: true,
     legacyHeaders: false,
     message: { error: 'Too many requests. Please slow down and try again shortly.' },

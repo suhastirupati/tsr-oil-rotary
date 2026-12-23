@@ -9,44 +9,51 @@ import {
   Search,
   Sparkles,
 } from 'lucide-react';
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useCart } from '../context/CartContext';
 import { api, resolveAssetUrl } from '../lib/api';
 import { formatINR } from '../lib/format';
 
-const POLL_MS = 15000;
+const POLL_MS = 30000;
 
 export function LivePressBoard({ compact = false, maxItems = 10, onDataLoaded }) {
   const { addItem } = useCart();
   const [data, setData] = useState({ items: [], summary: null, updatedAt: null });
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
+  const [error, setError] = useState('');
   const [activeCat, setActiveCat] = useState('all');
   const [query, setQuery] = useState('');
   const [lowStockOnly, setLowStockOnly] = useState(false);
   const [defaultSizesOnly, setDefaultSizesOnly] = useState(compact);
 
-  const fetchRates = useCallback(
-    async ({ silent = false } = {}) => {
-      if (!silent) setRefreshing(true);
-      try {
-        const { data: res } = await api.get('/products/live-rates');
-        setData(res);
-        if (onDataLoaded) onDataLoaded(res);
-      } catch {
-        // Keep previous live snapshot gracefully
-      } finally {
-        setLoading(false);
-        setRefreshing(false);
-      }
-    },
-    [onDataLoaded]
-  );
+  // Store callback in a ref so parent inline arrows never trigger re-fetch loops
+  const onDataLoadedRef = useRef(onDataLoaded);
+  useEffect(() => {
+    onDataLoadedRef.current = onDataLoaded;
+  }, [onDataLoaded]);
+
+  const fetchRates = useCallback(async ({ silent = false } = {}) => {
+    if (!silent) setRefreshing(true);
+    try {
+      const { data: res } = await api.get('/products/live-rates');
+      setData(res);
+      setError('');
+      if (onDataLoadedRef.current) onDataLoadedRef.current(res);
+    } catch (err) {
+      setError(err.message || 'Unable to load live rates right now.');
+    } finally {
+      setLoading(false);
+      setRefreshing(false);
+    }
+  }, []);
 
   useEffect(() => {
     fetchRates({ silent: true });
-    const interval = setInterval(() => fetchRates({ silent: true }), POLL_MS);
+    const interval = setInterval(() => {
+      if (!document.hidden) fetchRates({ silent: true });
+    }, POLL_MS);
     return () => clearInterval(interval);
   }, [fetchRates]);
 
@@ -116,7 +123,7 @@ export function LivePressBoard({ compact = false, maxItems = 10, onDataLoaded })
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-80" />
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-400" />
               </span>
-              Live Mill Board · Auto-Updates Every 15s
+              Live Mill Board · Auto-Updates Every 30s
             </div>
             <h2 className="font-display text-3xl sm:text-4xl text-ivory leading-tight">
               Today’s <span className="italic text-butter">Live Prices</span> &amp; Stock Left
@@ -238,6 +245,15 @@ export function LivePressBoard({ compact = false, maxItems = 10, onDataLoaded })
             {[1, 2, 3, 4, 5].map((n) => (
               <div key={n} className="h-16 rounded-2xl bg-ivory animate-pulse" />
             ))}
+          </div>
+        ) : error && data.items.length === 0 ? (
+          <div className="py-14 text-center px-6">
+            <Droplets className="h-8 w-8 text-rose-500 mx-auto mb-2" />
+            <p className="font-display text-xl text-forest mb-1">Couldn’t reach the live mill board</p>
+            <p className="text-xs text-charcoal-muted mb-4">{error}</p>
+            <button onClick={() => fetchRates()} className="btn-primary py-2.5 px-5 text-xs">
+              <RefreshCw className="h-3.5 w-3.5" /> Retry Live Rates
+            </button>
           </div>
         ) : filtered.length === 0 ? (
           <div className="py-14 text-center px-6">

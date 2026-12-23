@@ -19,6 +19,8 @@ export function ShopPage() {
   const [categories, setCategories] = useState([]);
   const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState('');
+  const [reloadKey, setReloadKey] = useState(0);
   const [quickViewProduct, setQuickViewProduct] = useState(null);
 
   const activeCategory = searchParams.get('category') || 'all';
@@ -39,6 +41,7 @@ export function ShopPage() {
   useEffect(() => {
     let active = true;
     setLoading(true);
+    setError('');
     api
       .get('/products', {
         params: {
@@ -53,8 +56,11 @@ export function ShopPage() {
       .then(({ data }) => {
         if (active) setProducts(data.products || []);
       })
-      .catch(() => {
-        if (active) setProducts([]);
+      .catch((err) => {
+        if (active) {
+          setProducts([]);
+          setError(err.message || 'Unable to load products right now.');
+        }
       })
       .finally(() => {
         if (active) setLoading(false);
@@ -62,7 +68,7 @@ export function ShopPage() {
     return () => {
       active = false;
     };
-  }, [activeCategory, activeQuery, activeTag, activeSort, inStockOnly]);
+  }, [activeCategory, activeQuery, activeTag, activeSort, inStockOnly, reloadKey]);
 
   const updateParam = (key, val) => {
     const next = new URLSearchParams(searchParams);
@@ -218,6 +224,14 @@ export function ShopPage() {
           {[1, 2, 3, 4, 5, 6, 7, 8].map((n) => (
             <div key={n} className="h-[380px] rounded-[2rem] bg-white/60 animate-pulse" />
           ))}
+        </div>
+      ) : error ? (
+        <div className="rounded-[2.5rem] bg-white/80 border border-rose-200 p-14 text-center">
+          <h2 className="font-display text-3xl text-forest mb-2">Unable to load products</h2>
+          <p className="text-sm text-charcoal-muted mb-6">{error}</p>
+          <button onClick={() => setReloadKey((k) => k + 1)} className="btn-primary">
+            Retry Loading Catalog
+          </button>
         </div>
       ) : products.length === 0 ? (
         <div className="rounded-[2.5rem] bg-white/70 border border-forest/10 p-14 text-center">

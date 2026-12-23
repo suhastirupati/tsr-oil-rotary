@@ -12,7 +12,7 @@ import {
   ThermometerSnowflake,
   Truck,
 } from 'lucide-react';
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { LivePressBoard } from '../components/LivePressBoard';
 import { ProductCard } from '../components/ProductCard';
@@ -70,25 +70,25 @@ export function HomePage() {
   const dropletY = useTransform(scrollYProgress, [0, 1], [0, -45]);
   const cardY = useTransform(scrollYProgress, [0, 1], [0, -28]);
 
+  const handleRatesLoaded = useCallback((res) => {
+    if (res?.items) setLiveRates(res.items.filter((i) => i.isDefault));
+  }, []);
+
   useEffect(() => {
     let active = true;
     (async () => {
       try {
-        const [catRes, bestRes, pickleRes, revRes, ratesRes] = await Promise.all([
+        const results = await Promise.allSettled([
           api.get('/categories'),
           api.get('/products', { params: { bestseller: 'true', limit: 4 } }),
           api.get('/products', { params: { category: 'artisan-pickles', limit: 3 } }),
           api.get('/reviews/featured'),
-          api.get('/products/live-rates'),
         ]);
         if (!active) return;
-        setCategories(catRes.data.categories || []);
-        setBestsellers(bestRes.data.products || []);
-        setPickles(pickleRes.data.products || []);
-        setReviews(revRes.data.reviews || []);
-        setLiveRates((ratesRes.data.items || []).filter((i) => i.isDefault));
-      } catch {
-        // Keep graceful empty states
+        if (results[0].status === 'fulfilled') setCategories(results[0].value.data.categories || []);
+        if (results[1].status === 'fulfilled') setBestsellers(results[1].value.data.products || []);
+        if (results[2].status === 'fulfilled') setPickles(results[2].value.data.products || []);
+        if (results[3].status === 'fulfilled') setReviews(results[3].value.data.reviews || []);
       } finally {
         if (active) setLoading(false);
       }
@@ -324,9 +324,7 @@ export function HomePage() {
         <LivePressBoard
           compact
           maxItems={8}
-          onDataLoaded={(res) => {
-            if (res?.items) setLiveRates(res.items.filter((i) => i.isDefault));
-          }}
+          onDataLoaded={handleRatesLoaded}
         />
       </section>
 
