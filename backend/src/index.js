@@ -10,13 +10,14 @@ async function bootstrap() {
     `[db] connected via ${migrationResult.driver} (${migrationResult.ran.length ? `migrated: ${migrationResult.ran.join(', ')}` : 'schema up to date'})`
   );
 
-  // In local development, auto-seed once if the catalog is empty
-  if (!env.isProd) {
-    const { rows } = await query('SELECT COUNT(*)::int AS count FROM products');
-    if (rows[0].count === 0) {
-      await runSeed();
-      console.log('[db] seeded initial TSR Oil Rotary catalog for local development');
-    }
+  // Auto-seed once when connected to a brand-new empty database (zero categories and zero users)
+  const [{ rows: catCount }, { rows: userCount }] = await Promise.all([
+    query('SELECT COUNT(*)::int AS count FROM categories'),
+    query('SELECT COUNT(*)::int AS count FROM users'),
+  ]);
+  if (catCount[0].count === 0 && userCount[0].count === 0 && process.env.AUTO_SEED_IF_EMPTY !== 'false') {
+    await runSeed();
+    console.log(`[db] seeded initial TSR Oil Rotary catalog (${env.nodeEnv})`);
   }
 
   const app = createApp();

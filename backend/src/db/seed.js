@@ -396,15 +396,18 @@ export async function runSeed() {
     [env.adminEmail.toLowerCase(), adminHash, env.adminName]
   );
 
-  const demoCustHash = await hashPassword('Welcome@TSR2026');
-  const { rows: custRows } = await query(
-    `INSERT INTO users (email, password_hash, full_name, phone, role)
-     VALUES ('ananya@example.com', $1, 'Ananya Krishnan', '+91 98401 44512', 'customer')
-     ON CONFLICT (email) DO UPDATE SET full_name = EXCLUDED.full_name
-     RETURNING id`,
-    [demoCustHash]
-  );
-  const demoCustomerId = custRows[0]?.id;
+  let demoCustomerId = null;
+  if (!env.isProd) {
+    const demoCustHash = await hashPassword('Welcome@TSR2026');
+    const { rows: custRows } = await query(
+      `INSERT INTO users (email, password_hash, full_name, phone, role)
+       VALUES ('ananya@example.com', $1, 'Ananya Krishnan', '+91 98401 44512', 'customer')
+       ON CONFLICT (email) DO UPDATE SET full_name = EXCLUDED.full_name
+       RETURNING id`,
+      [demoCustHash]
+    );
+    demoCustomerId = custRows[0]?.id;
+  }
 
   // 2. Seed Categories
   const categoryMap = new Map();
@@ -491,9 +494,9 @@ export async function runSeed() {
     );
   }
 
-  // 6. Seed Default Address & Sample Orders for Admin Analytics (only if orders empty)
+  // 6. Seed Default Address & Sample Orders for local dev Analytics (skipped in production)
   const { rows: existingOrders } = await query('SELECT COUNT(*)::int AS c FROM orders');
-  if (existingOrders[0].c === 0 && demoCustomerId) {
+  if (!env.isProd && existingOrders[0].c === 0 && demoCustomerId) {
     await query(
       `INSERT INTO addresses (user_id, label, full_name, phone, line1, line2, city, state, postal_code, country, is_default)
        VALUES ($1,'Home','Ananya Krishnan','+91 98401 44512','14B Banyan Grove, Indiranagar','Near 12th Main','Bengaluru','Karnataka','560038','India',TRUE)`,
@@ -549,17 +552,19 @@ export async function runSeed() {
     }
   }
 
-  // 7. Seed one contact message & subscriber if empty
-  const { rows: cm } = await query('SELECT COUNT(*)::int AS c FROM contact_messages');
-  if (cm[0].c === 0) {
+  // 7. Seed sample contact message & subscribers in local development only
+  if (!env.isProd) {
+    const { rows: cm } = await query('SELECT COUNT(*)::int AS c FROM contact_messages');
+    if (cm[0].c === 0) {
+      await query(
+        `INSERT INTO contact_messages (name, email, phone, subject, message, status)
+         VALUES ('Surya Prasad', 'surya.cafe@example.com', '+91 98405 11223', 'Wholesale wood-pressed oil inquiry', 'Hi TSR team, we run a farm-to-table cafe in Indiranagar and would love monthly 15L tins of groundnut and sesame oil.', 'new')`
+      );
+    }
     await query(
-      `INSERT INTO contact_messages (name, email, phone, subject, message, status)
-       VALUES ('Surya Prasad', 'surya.cafe@example.com', '+91 98405 11223', 'Wholesale wood-pressed oil inquiry', 'Hi TSR team, we run a farm-to-table cafe in Indiranagar and would love monthly 15L tins of groundnut and sesame oil.', 'new')`
+      `INSERT INTO newsletter_subscribers (email) VALUES ('ananya@example.com'), ('hello.kitchen@example.com') ON CONFLICT (email) DO NOTHING`
     );
   }
-  await query(
-    `INSERT INTO newsletter_subscribers (email) VALUES ('ananya@example.com'), ('hello.kitchen@example.com') ON CONFLICT (email) DO NOTHING`
-  );
 }
 
 const isDirectRun = process.argv[1] && path.resolve(process.argv[1]) === __filename;
